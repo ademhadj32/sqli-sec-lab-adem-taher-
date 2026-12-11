@@ -11,8 +11,8 @@ Application web pédagogique en **PHP 8 + SQLite/MySQL + HTML/CSS/JavaScript Van
 Prérequis : **Docker Desktop** (ou Docker Engine + Docker Compose).
 
 ```bash
-git clone <URL_DU_DEPOT_GITHUB>
-cd sqli-lab
+git clone https://github.com/ademhadj32/sqli-sec-lab-adem-taher-.git
+cd sqli-sec-lab-adem-taher-
 docker compose up -d --build
 ```
 
