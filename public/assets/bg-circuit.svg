@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <radialGradient id="gCenter" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#0d1f3c" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#020408" stop-opacity="1"/>
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#gCenter)"/>
+
+  <!-- Grid lines -->
+  <g stroke="#0f2a4a" stroke-width="0.5" opacity="0.6">
+    <line x1="0" y1="60" x2="1600" y2="60"/><line x1="0" y1="120" x2="1600" y2="120"/>
+    <line x1="0" y1="180" x2="1600" y2="180"/><line x1="0" y1="240" x2="1600" y2="240"/>
+    <line x1="0" y1="300" x2="1600" y2="300"/><line x1="0" y1="360" x2="1600" y2="360"/>
+    <line x1="0" y1="420" x2="1600" y2="420"/><line x1="0" y1="480" x2="1600" y2="480"/>
+    <line x1="0" y1="540" x2="1600" y2="540"/><line x1="0" y1="600" x2="1600" y2="600"/>
+    <line x1="0" y1="660" x2="1600" y2="660"/><line x1="0" y1="720" x2="1600" y2="720"/>
+    <line x1="0" y1="780" x2="1600" y2="780"/><line x1="0" y1="840" x2="1600" y2="840"/>
+    <line x1="80" y1="0" x2="80" y2="900"/><line x1="160" y1="0" x2="160" y2="900"/>
+    <line x1="240" y1="0" x2="240" y2="900"/><line x1="320" y1="0" x2="320" y2="900"/>
+    <line x1="400" y1="0" x2="400" y2="900"/><line x1="480" y1="0" x2="480" y2="900"/>
+    <line x1="560" y1="0" x2="560" y2="900"/><line x1="640" y1="0" x2="640" y2="900"/>
+    <line x1="720" y1="0" x2="720" y2="900"/><line x1="800" y1="0" x2="800" y2="900"/>
+    <line x1="880" y1="0" x2="880" y2="900"/><line x1="960" y1="0" x2="960" y2="900"/>
+    <line x1="1040" y1="0" x2="1040" y2="900"/><line x1="1120" y1="0" x2="1120" y2="900"/>
+    <line x1="1200" y1="0" x2="1200" y2="900"/><line x1="1280" y1="0" x2="1280" y2="900"/>
+    <line x1="1360" y1="0" x2="1360" y2="900"/><line x1="1440" y1="0" x2="1440" y2="900"/>
+    <line x1="1520" y1="0" x2="1520" y2="900"/>
+  </g>
+
+  <!-- Circuit traces - cyan -->
+  <g stroke="#00e5ff" stroke-width="1.5" fill="none" opacity="0.18" filter="url(#glow)">
+    <polyline points="80,120 240,120 240,300 400,300 400,180 560,180"/>
+    <polyline points="720,60 720,180 880,180 880,360 1040,360 1040,240 1200,240"/>
+    <polyline points="160,420 160,540 320,540 320,480 480,480 480,600 640,600"/>
+    <polyline points="960,420 1120,420 1120,540 1280,540 1280,660 1440,660"/>
+    <polyline points="80,720 240,720 240,840 480,840 480,780 640,780"/>
+    <polyline points="1040,720 1040,840 1200,840 1200,780 1360,780 1360,840 1520,840"/>
+    <polyline points="560,300 560,420 720,420 720,540 880,540 880,660 1040,660"/>
+  </g>
+
+  <!-- Circuit traces - purple -->
+  <g stroke="#7c3aed" stroke-width="1.2" fill="none" opacity="0.14" filter="url(#glow)">
+    <polyline points="320,60 320,180 480,180 480,120 640,120 640,240 800,240 800,360"/>
+    <polyline points="1120,60 1280,60 1280,180 1440,180 1440,300 1600,300"/>
+    <polyline points="0,480 160,480 160,600 0,600"/>
+    <polyline points="800,480 960,480 960,600 1120,600 1120,720 1280,720"/>
+  </g>
+
+  <!-- Node dots - cyan -->
+  <g fill="#00e5ff" opacity="0.5" filter="url(#glow)">
+    <circle cx="240" cy="120" r="3"/><circle cx="240" cy="300" r="3"/><circle cx="400" cy="300" r="3"/>
+    <circle cx="400" cy="180" r="3"/><circle cx="720" cy="180" r="3"/><circle cx="880" cy="180" r="3"/>
+    <circle cx="880" cy="360" r="3"/><circle cx="1040" cy="360" r="3"/><circle cx="1040" cy="240" r="3"/>
+    <circle cx="160" cy="540" r="3"/><circle cx="320" cy="540" r="3"/><circle cx="320" cy="480" r="3"/>
+    <circle cx="480" cy="480" r="3"/><circle cx="480" cy="600" r="3"/><circle cx="1120" cy="420" r="3"/>
+    <circle cx="1120" cy="540" r="3"/><circle cx="1280" cy="540" r="3"/><circle cx="1280" cy="660" r="3"/>
+    <circle cx="560" cy="420" r="3"/><circle cx="720" cy="420" r="3"/><circle cx="720" cy="540" r="3"/>
+    <circle cx="880" cy="540" r="3"/><circle cx="880" cy="660" r="3"/><circle cx="1040" cy="660" r="3"/>
+  </g>
+
+  <!-- Node dots - purple -->
+  <g fill="#7c3aed" opacity="0.45" filter="url(#glow)">
+    <circle cx="320" cy="180" r="3"/><circle cx="480" cy="180" r="3"/><circle cx="480" cy="120" r="3"/>
+    <circle cx="640" cy="120" r="3"/><circle cx="640" cy="240" r="3"/><circle cx="800" cy="240" r="3"/>
+    <circle cx="1280" cy="60" r="3"/><circle cx="1280" cy="180" r="3"/><circle cx="1440" cy="180" r="3"/>
+    <circle cx="1440" cy="300" r="3"/><circle cx="960" cy="480" r="3"/><circle cx="960" cy="600" r="3"/>
+    <circle cx="1120" cy="600" r="3"/><circle cx="1120" cy="720" r="3"/><circle cx="1280" cy="720" r="3"/>
+  </g>
+
+  <!-- Big glow spots -->
+  <circle cx="800" cy="450" r="280" fill="#0a1628" opacity="0.95"/>
+  <circle cx="800" cy="450" r="200" fill="#0d1e3a" opacity="0.6"/>
+
+  <!-- Accent radial glows -->
+  <circle cx="200" cy="150" r="80" fill="#00e5ff" opacity="0.03"/>
+  <circle cx="1400" cy="750" r="100" fill="#7c3aed" opacity="0.04"/>
+  <circle cx="1300" cy="200" r="120" fill="#00e5ff" opacity="0.03"/>
+  <circle cx="300" cy="700" r="90" fill="#7c3aed" opacity="0.03"/>
+</svg>
+

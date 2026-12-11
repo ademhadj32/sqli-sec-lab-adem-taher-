@@ -1,0 +1,4 @@
+frontend/
+database/*.sqlite
+php.ini
+.git/

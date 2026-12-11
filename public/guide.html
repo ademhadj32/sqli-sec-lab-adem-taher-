@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP 03 — SQLi SEC LAB (Guide Complet des 20 Ateliers) • USTO L5 ING</title>
+    <link rel="icon" type="image/png" href="assets/media/logosite.png">
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        :root {
+            --primary-rose: #e11d48;
+            --primary-hover: #be123c;
+            --border-light: rgba(0, 0, 0, 0.08);
+            --border-rose: rgba(225, 29, 72, 0.35);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --font-main: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --radius-xl: 24px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding-top: 82px;
+            overflow-x: hidden;
+            background: #0b1120;
+        }
+        .global-site-video-bg {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            object-fit: cover; z-index: -10; pointer-events: none;
+        }
+        header.main-header {
+            position: fixed; top: 0; left: 0; width: 100%; height: 82px;
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(16px);
+            border-bottom: 2px solid var(--border-rose); z-index: 1000;
+            display: flex; align-items: center; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        .header-inner {
+            width: 100%; max-width: 1680px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 32px; gap: 20px;
+        }
+        .brand-block { display: flex; align-items: center; gap: 14px; text-decoration: none; cursor: pointer; flex-shrink: 0; }
+        .brand-logo-img { height: 50px; width: auto; object-fit: contain; }
+        .brand-title { font-size: 1.35em; font-weight: 800; color: #0f172a; letter-spacing: -0.01em; line-height: 1.1; }
+        .brand-tag { font-size: 0.73em; font-family: var(--font-mono); color: var(--primary-rose); font-weight: 700; }
+        .header-right-group { display: flex; align-items: center; gap: 16px; margin-left: auto; }
+        .hub-link-btn {
+            font-size: 12.5px; font-family: var(--font-mono); font-weight: 700;
+            color: var(--primary-rose); border: 1.5px solid var(--border-rose);
+            background: rgba(225, 29, 72, 0.06); padding: 7px 16px; border-radius: 20px;
+            text-decoration: none; transition: all 0.2s ease;
+        }
+        .hub-link-btn:hover { background: var(--primary-rose); color: #fff; }
+
+        .hero-clean-section {
+            position: relative; min-height: calc(100vh - 82px);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 40px 8%; background: transparent; gap: 40px;
+        }
+        .hero-content-float-card {
+            position: relative; z-index: 3; max-width: 640px;
+            background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.9); padding: 42px 46px;
+            border-radius: var(--radius-xl); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        }
+        .hero-pill-badge {
+            display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px;
+            font-weight: 700; font-family: var(--font-mono); color: var(--primary-rose);
+            background: #ffe4e6; border: 1px solid #fda4af; padding: 5px 14px;
+            border-radius: 20px; margin-bottom: 16px; text-transform: uppercase;
+        }
+        .hero-content-float-card h1 { font-size: 2.6em; font-weight: 800; line-height: 1.15; color: #0f172a; margin-bottom: 10px; }
+        .hero-content-float-card h1 span { color: var(--primary-rose); }
+        .hero-highlight-phrase { font-size: 1.05em; font-weight: 600; color: var(--primary-rose); margin-bottom: 14px; display: block; }
+        .hero-content-float-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.65; margin-bottom: 24px; }
+        .hero-action-btn {
+            background: linear-gradient(135deg, var(--primary-rose), #be123c);
+            color: #ffffff; font-weight: 700; font-size: 14.5px; padding: 13px 30px;
+            border-radius: var(--radius-md); border: none; cursor: pointer; text-decoration: none;
+            display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 6px 20px rgba(225, 29, 72, 0.4);
+        }
+
+        .hero-side-preview {
+            position: relative; z-index: 3; width: 440px;
+            background: rgba(255, 255, 255, 0.94); border: 1px solid var(--border-rose);
+            border-radius: var(--radius-lg); padding: 22px; backdrop-filter: blur(16px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+        }
+        .preview-title { font-size: 11px; font-family: var(--font-mono); font-weight: 700; color: var(--primary-rose); text-transform: uppercase; margin-bottom: 14px; }
+        .scenarios-list-mini { font-family: var(--font-mono); font-size: 12px; }
+        .mini-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--border-light); }
+        .mini-code { font-weight: 700; color: var(--primary-rose); }
+        .mini-name { color: #0f172a; }
+
+        .scenarios-grid-container { padding: 60px 8% 90px; max-width: 1440px; margin: 0 auto; position: relative; z-index: 2; }
+        .scenarios-heading-block { text-align: center; margin-bottom: 40px; }
+        .scenarios-heading-card {
+            display: inline-block; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(16px);
+            padding: 24px 44px; border-radius: var(--radius-lg); border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+        }
+        .scenarios-heading-card h2 { font-size: 2.3em; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+
+        .cards-7-light-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+        .scenario-light-card {
+            background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.85); border-radius: var(--radius-lg);
+            padding: 28px 24px; color: inherit; text-decoration: none; display: flex; flex-direction: column;
+            justify-content: space-between; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
+        }
+        .badge-code-light {
+            font-family: var(--font-mono); font-size: 12.5px; font-weight: 700;
+            color: var(--primary-rose); background: #ffe4e6; padding: 3px 9px; border-radius: 6px;
+        }
+        .scenario-light-card h3 { font-size: 1.25em; font-weight: 700; color: #0f172a; margin: 10px 0 8px; }
+        .scenario-light-card p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.55; margin-bottom: 18px; flex: 1; }
+        .exploit-snippet-light {
+            background: #0f172a; border-left: 3px solid var(--primary-rose); padding: 8px 12px;
+            border-radius: 6px; font-family: var(--font-mono); font-size: 12px; color: #fda4af;
+        }
+
+        .qa-container { padding: 0 8% 100px; max-width: 1440px; margin: 0 auto; position: relative; z-index: 2; }
+        .qa-card-panel {
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.9); border-radius: var(--radius-xl);
+            padding: 36px 40px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18); margin-bottom: 30px;
+        }
+        .qa-card-panel h3 { font-size: 1.5em; font-weight: 800; color: #0f172a; margin-bottom: 20px; }
+        .qa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 20px; }
+        .qa-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: var(--radius-md); padding: 20px; }
+        .qa-tag { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--primary-rose); background: #ffe4e6; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-bottom: 8px; }
+        .qa-q { font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 8px; line-height: 1.4; }
+        .qa-a { font-size: 13.5px; color: var(--text-secondary); line-height: 1.65; }
+        .qa-a strong { color: #0f172a; }
+        .qa-a code { background: #e2e8f0; padding: 2px 6px; border-radius: 4px; font-family: var(--font-mono); font-size: 12px; color: #e11d48; }
+
+        .cyber-character-container {
+            position: fixed; top: 160px; left: 450px; z-index: 9999; cursor: pointer; user-select: none;
+            transition: left 0.35s ease-out, top 0.35s ease-out, transform 0.35s ease-out;
+        }
+        .cyber-character-wrapper { width: 68px; height: 68px; filter: drop-shadow(0 8px 20px rgba(225, 29, 72, 0.4)); }
+        .character-mascot-img { width: 100%; height: 100%; object-fit: contain; }
+        .character-speech-bubble {
+            position: absolute; bottom: 74px; left: -75px; min-width: 220px; max-width: 280px;
+            background: rgba(255, 255, 255, 0.96); border: 2px solid var(--primary-rose); color: #0f172a;
+            font-size: 12px; font-weight: 700; padding: 10px 14px; border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        .main-footer-light { text-align: center; padding: 30px 20px; position: relative; z-index: 2; }
+        .footer-card {
+            display: inline-block; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(14px);
+            padding: 12px 28px; border-radius: 20px; font-size: 13px; color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+<video autoplay muted loop playsinline class="global-site-video-bg">
+    <source src="assets/media/back.mp4" type="video/mp4">
+</video>
+
+<div class="cyber-character-container" id="cyberMascot">
+    <div class="character-speech-bubble">
+        <span style="font-size: 10px; font-family: monospace; color: #e11d48; display: block; text-transform: uppercase;">Cyber Guide SQLi</span>
+        <span id="mascotMessageText">Les requêtes préparées bloquent 100% des SQLi !</span>
+    </div>
+    <div class="cyber-character-wrapper">
+        <img src="assets/media/anime2.png" alt="Mascotte" class="character-mascot-img">
+    </div>
+</div>
+
+<header class="main-header">
+    <div class="header-inner">
+        <div class="brand-block">
+            <img src="assets/media/logosite.png" alt="Logo" class="brand-logo-img">
+            <div class="brand-text">
+                <span class="brand-title">SQLi SEC LAB</span>
+                <span class="brand-tag">TP 03 • Guide des 20 Ateliers</span>
+            </div>
+        </div>
+        <div class="header-right-group">
+            <button type="button" class="header-ai-btn" id="btn_toggle_chat" title="Ouvrir l'Assistant Pédagogique IA">
+                <span>🎓</span>
+                <span>Assistant IA</span>
+            </button>
+            <a href="index.php" class="hub-link-btn" style="background: #e11d48; color: #fff;">▶ Retour au Lab Interactif</a>
+        </div>
+    </div>
+</header>
+
+<section class="hero-clean-section">
+    <div class="hero-content-float-card">
+        <div class="hero-pill-badge">TP 03 • 4 Pôles OWASP • 20 Ateliers</div>
+        <h1>Guide Pédagogique <span>SQLi SEC LAB</span></h1>
+        <span class="hero-highlight-phrase">Comprendre l'attaque pas à pas &amp; Maîtriser la correction</span>
+        <p>
+            Retrouvez ici les 20 ateliers répartis sur 4 pôles (Injections SQL, Mauvaises Configurations, Chaîne Logistique et Cryptographie), ainsi que le mode d'emploi des panneaux repliables <strong>🔍 Comprendre</strong> et <strong>🛠 Corriger</strong>.
+        </p>
+        <div>
+            <button class="hero-action-btn" onclick="document.getElementById('scenariosGrid').scrollIntoView({behavior: 'smooth'})">
+                <span>Explorer les 20 Ateliers</span>
+                <span>&darr;</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="hero-side-preview">
+        <div class="preview-title">Les 4 Pôles du Laboratoire</div>
+        <div class="scenarios-list-mini">
+            <div class="mini-row"><span class="mini-code">Pôle 1</span><span class="mini-name">💉 7 Injections SQL (CWE-89)</span></div>
+            <div class="mini-row"><span class="mini-code">Pôle 2</span><span class="mini-name">⚙️ 4 Security Misconfiguration</span></div>
+            <div class="mini-row"><span class="mini-code">Pôle 3</span><span class="mini-name">📦 4 Supply Chain Failures</span></div>
+            <div class="mini-row"><span class="mini-code">Pôle 4</span><span class="mini-name">🔐 5 Cryptographic Failures</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- GRILLE DES 20 ATELIERS -->
+<section class="scenarios-grid-container" id="scenariosGrid">
+    <div class="scenarios-heading-block">
+        <div class="scenarios-heading-card">
+            <h2>Les 20 Ateliers d'Exploitation &amp; Remédiation</h2>
+            <p>Chaque scénario est accompagné des panneaux repliables <strong>🔍 Comprendre</strong> et <strong>🛠 Corriger</strong></p>
+        </div>
+    </div>
+
+    <div class="scenario-light-card" style="margin-bottom: 24px; border-left: 4px solid #0284c7;">
+        <span class="badge-code-light" style="background: #0284c7;">Méthode Pédagogique</span>
+        <h3>Panneaux Interactifs : 🔍 Comprendre &amp; 🛠 Corriger</h3>
+        <p>Dans chaque atelier (<a href="index.php?scenario=numeric&amp;mode=vuln" style="color: #0284c7; font-weight: 700;">ouvrir l'atelier 01 : Numeric SQLi</a>), les deux panneaux restent fermés par défaut et s'ouvrent au clic :</p>
+        <div class="exploit-snippet-light" style="margin-top: 8px;">
+            <strong>🔍 Comprendre (Mode Vulnérable) :</strong> intention du développeur, payload exact, requête surlignée, tableau morceau par morceau, données réelles obtenues depuis la BDD locale, impact CIA et limite des listes noires.
+        </div>
+        <div class="exploit-snippet-light" style="margin-top: 8px;">
+            <strong>🛠 Corriger (Modes Vulnérable &amp; Corrigé) :</strong> diff de code côte à côte avec copie en 1 clic, explication simple de la parade, simulation immédiate du même payload en mode corrigé, phrase « À retenir » et mini-quiz interactif.
+        </div>
+    </div>
+
+    <div class="cards-7-light-grid">
+        <div class="scenario-light-card">
+            <span class="badge-code-light">Scénario 01</span>
+            <h3>Injection Numérique</h3>
+            <p>Concaténation directe dans WHERE id = $id. L'exploit <code>1 OR 1=1</code> force une tautologie qui exfiltre l'intégralité de la table.</p>
+            <div class="exploit-snippet-light"><strong>Remédiation :</strong> filter_var(id, FILTER_VALIDATE_INT) + PDO prepare</div>
+        </div>
+
+        <div class="scenario-light-card">
+            <span class="badge-code-light">Scénario 02</span>
+            <h3>Contournement d'Auth</h3>
+            <p>Injection de <code>admin' --</code> dans le login. Le double tiret commente la validation du mot de passe et connecte en administrateur sans mot de passe.</p>
+            <div class="exploit-snippet-light"><strong>Remédiation :</strong> PDO prepare + password_verify() (BCRYPT)</div>
+        </div>
+
+        <div class="scenario-light-card">
+            <span class="badge-code-light">Scénario 03</span>
+            <h3>Attaque avec UNION</h3>
+            <p>Combinaison de deux SELECT pour exfiltrer la table confidentielle users (identifiants et mots de passe) via l'affichage des produits.</p>
+            <div class="exploit-snippet-light"><strong>Remédiation :</strong> Validation stricte de category_id + PDO prepare</div>
+        </div>
+
+        <div class="scenario-light-card">
+            <span class="badge-code-light">Scénario 04</span>
+            <h3>Error-based SQLi</h3>
+            <p>Forçage d'erreurs de conversion (CONVERT) pour cartographier le SGBD et provoquer des fuites de chemins système internes.</p>
+            <div class="exploit-snippet-light"><strong>Remédiation :</strong> Log serveur interne (error_log) + message neutre</div>
+        </div>
+
+        <div class="scenario-light-card">
+            <span class="badge-code-light">Scénario 05</span>
+            <h3>Blind Booléenne</h3>
+            <p>Inférence binaire (Vrai / Faux) lettre par lettre avec SUBSTR(). L'attaquant reconstruit les mots de passe caractère par caractère.</p>
+            <div class="exploit-snippet-light"><strong>Remédiation :</strong> PDO::prepare() neutralise l'inférence</div>
+        </div>
+
+        <div class="scenario-light-card">
+            <span class="badge-code-light">Scénario 06</span>
+            <h3>Blind Temporelle (SLEEP)</h3>
+            <p>Utilisation de la fonction SLEEP(2) pour observer un décalage de temps d'exécution (~2000 ms) confirmant la condition logique injectée.</p>
+            <div class="exploit-snippet-light"><strong>Remédiation :</strong> Typage entier strict + PDO prepare (temps &approx; 0 ms)</div>
+        </div>
+
+        <div class="scenario-light-card">
+            <span class="badge-code-light">Scénario 07</span>
+            <h3>Injection dans ORDER BY</h3>
+            <p>PDO ne peut pas lier de noms de colonnes via bindParam. La seule protection viable repose sur une <strong>liste blanche en dur</strong> côté serveur.</p>
+            <div class="exploit-snippet-light"><strong>Remédiation :</strong> in_array($sort, ['name', 'price']) (Whitelisting)</div>
+        </div>
+
+        <div class="scenario-light-card">
+            <span class="badge-code-light">Pôle 2 • 08–11</span>
+            <h3>Security Misconfiguration</h3>
+            <p>Mode debug exposant stack traces &amp; secrets (<code>misconfig_debug</code>), privilèges BDD <code>root</code> vs <code>sqli_app_user</code>, fichiers <code>.env</code>/<code>.git</code> exposés et CORS permissif.</p>
+            <div class="exploit-snippet-light"><strong>Accès direct :</strong> <a href="index.php?scenario=misconfig_debug&amp;mode=vuln" style="color:#0284c7;">Debug</a> • <a href="index.php?scenario=misconfig_db_privileges&amp;mode=vuln" style="color:#0284c7;">Privilèges</a> • <a href="index.php?scenario=misconfig_exposed_files&amp;mode=vuln" style="color:#0284c7;">.env</a> • <a href="index.php?scenario=misconfig_headers_cors&amp;mode=vuln" style="color:#0284c7;">CORS</a></div>
+        </div>
+
+        <div class="scenario-light-card">
+            <span class="badge-code-light">Pôle 3 • 12–15</span>
+            <h3>Supply Chain Failures</h3>
+            <p>Dependency Confusion (<code>@corp/auth-helper</code> v9.9.9), typosquatting (<code>phpmailer-utils</code>), absence de hash SRI et fuite de secrets CI/CD via <code>pull_request_target</code>.</p>
+            <div class="exploit-snippet-light"><strong>Accès direct :</strong> <a href="index.php?scenario=supply_chain_dep_confusion&amp;mode=vuln" style="color:#0284c7;">Dep Confusion</a> • <a href="index.php?scenario=supply_chain_typosquatting&amp;mode=vuln" style="color:#0284c7;">Typosquat</a> • <a href="index.php?scenario=supply_chain_integrity_sri&amp;mode=vuln" style="color:#0284c7;">SRI</a> • <a href="index.php?scenario=supply_chain_cicd_secrets&amp;mode=vuln" style="color:#0284c7;">CI/CD</a></div>
+        </div>
+
+        <div class="scenario-light-card">
+            <span class="badge-code-light">Pôle 4 • 16–20</span>
+            <h3>Cryptographic Failures</h3>
+            <p>Hachage faible MD5 sans sel, clés codées en dur, mode ECB déterministe, aléa prévisible <code>mt_rand()</code>/<code>uniqid()</code> et contournement JWT <code>alg: none</code>.</p>
+            <div class="exploit-snippet-light"><strong>Accès direct :</strong> <a href="index.php?scenario=crypto_weak_hashing&amp;mode=vuln" style="color:#0284c7;">MD5</a> • <a href="index.php?scenario=crypto_hardcoded_secrets&amp;mode=vuln" style="color:#0284c7;">Clés</a> • <a href="index.php?scenario=crypto_ecb_padding&amp;mode=vuln" style="color:#0284c7;">ECB</a> • <a href="index.php?scenario=crypto_weak_prng&amp;mode=vuln" style="color:#0284c7;">PRNG</a> • <a href="index.php?scenario=crypto_jwt_none&amp;mode=vuln" style="color:#0284c7;">JWT</a></div>
+        </div>
+    </div>
+</section>
+
+<footer class="main-footer-light">
+    <div class="footer-card">TP 03 — SQLi SEC LAB (20 Ateliers OWASP) • USTO-MB • 5e Année Ingénieur</div>
+</footer>
+
+<!-- BOUTON FLOTTANT ASSISTANT IA (WIDGET FLOTTANT SUR TOUT LE SITE) -->
+<input type="hidden" id="active_scenario_id" value="numeric">
+<input type="hidden" id="active_mode" value="vulnerable">
+
+<button type="button" class="floating-ai-fab" id="btn_floating_chat" title="Ouvrir l'Assistant Pédagogique IA">
+    <span class="fab-avatar-badge">🎓</span>
+    <span class="fab-labels">
+        <span class="fab-text">Assistant IA</span>
+        <span class="fab-sub">Aide TP • Q1–Q36</span>
+    </span>
+    <span class="fab-status-dot" aria-hidden="true"></span>
+</button>
+
+<div class="chat-drawer-overlay" id="chat_drawer_overlay"></div>
+<aside class="chat-drawer" id="chat_drawer" aria-label="Assistant Pédagogique IA">
+    <div class="chat-drawer-header">
+        <div class="chat-header-info">
+            <div class="chat-header-title"><span>🎓</span> Assistant Pédagogique TP</div>
+            <div class="chat-context-badge">Mode : Guide des 20 ateliers</div>
+        </div>
+        <div class="chat-header-actions">
+            <button type="button" class="chat-clear-btn" id="btn_clear_chat" title="Effacer la conversation">🗑 Effacer</button>
+            <button type="button" class="chat-close-btn" id="btn_close_drawer" title="Fermer">&times;</button>
+        </div>
+    </div>
+    <div class="chat-messages-container" id="chat_stream">
+        <div class="chat-bubble assistant">
+            <div class="bubble-avatar">🛡️</div>
+            <div class="bubble-content">
+                Bonjour ! Tapez un numéro (<code>q1</code> à <code>q36</code>) pour voir la question exacte du TP + sa réponse, ou tapez <code>questions</code> pour la liste complète.
+            </div>
+        </div>
+    </div>
+    <div class="chat-chips-section">
+        <div class="chat-chips-label">💡 Questions rapides suggérées :</div>
+        <div class="chat-chips-row">
+            <button type="button" class="quick-chip" data-question="Liste des 36 questions (Q1–Q36)">Toutes les questions (Q1–Q36)</button>
+            <button type="button" class="quick-chip" data-question="q1">Q1 : Rôle de PDO</button>
+            <button type="button" class="quick-chip" data-question="q9">Q9 : Validation vs PDO</button>
+            <button type="button" class="quick-chip" data-question="q28">Q28 : ORDER BY &amp; Liste blanche</button>
+        </div>
+    </div>
+    <div class="chat-input-area">
+        <form class="chat-form" id="chat_form">
+            <input type="text" class="chat-input" id="chat_input" placeholder="Tapez q1..q36, 'questions', ou votre question..." autocomplete="off">
+            <button type="submit" class="chat-send-btn">Envoyer</button>
+        </form>
+    </div>
+</aside>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

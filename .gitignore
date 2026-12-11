@@ -1,0 +1,18 @@
+# Dépendances et build front-end hérités non utilisés par le laboratoire PHP
+frontend/
+public/dist/
+
+# Base SQLite générée automatiquement au premier lancement
+database/*.sqlite
+database/*.sqlite-journal
+
+# Sujet PDF du TP (gardé en local uniquement)
+fiche_TP_3.pdf
+
+# Fichiers système et éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
