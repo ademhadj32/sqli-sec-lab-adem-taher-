@@ -2,6 +2,8 @@
 
 Application web pédagogique en **PHP 8 + SQLite/MySQL + HTML/CSS/JavaScript Vanilla** (sans CDN ni dépendance externe) permettant de tester, comprendre et corriger **20 scénarios de vulnérabilités** répartis sur **4 pôles**, avec bascule en un clic entre le mode **Vulnérable** et le mode **Corrigé**.
 
+📄 **Rapport complet du mini-projet** : [mini_projet_tp3.pdf](./mini_projet_tp3.pdf) (consultable directement depuis GitHub)
+
 ---
 
 ## 1. Démarrage rapide (pour votre binôme et le professeur)
@@ -55,6 +57,7 @@ Puis ouvrez : `http://127.0.0.1:8000`
 
 ```text
 sqli-lab/
+├── mini_projet_tp3.pdf      # Rapport complet du mini-projet TP 03 (PDF)
 ├── Dockerfile               # Image PHP 8.2 Apache + extensions PDO/MySQL + mod_rewrite
 ├── docker-compose.yml       # Orchestration web (port 8000) + db (MySQL 8.0)
 ├── .dockerignore
